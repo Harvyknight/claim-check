@@ -1,7 +1,7 @@
 // Updates from a public GitHub repo. The repo holds files.json ({ version, files: { path: sha256 } })
 // next to a claim-check folder with the files. Empty REPO = updates off and hidden.
 export const REPO = 'Harvyknight/claim-check';
-const BASE = `https://raw.githubusercontent.com/${REPO}/main`;
+const BASE = `https://raw.githubusercontent.com/${REPO}`;
 const running = () => chrome.runtime.getManifest().version;
 
 export function newer(a, b) {
@@ -38,9 +38,10 @@ export async function folderReady() {
 /** A newer release, or null. */
 export async function latest() {
   if (!REPO) return null;
-  const r = await fetch(`${BASE}/files.json?t=${Date.now()}`, { cache: 'no-store' });
+  const r = await fetch(`${BASE}/main/files.json?t=${Date.now()}`, { cache: 'no-store' });
   if (!r.ok) throw new Error(`GitHub answered with error ${r.status}`);
   const release = await r.json();
+  if (!/^\d+\.\d+\.\d+$/.test(release.version)) throw new Error('The update list is not valid');
   return newer(release.version, running()) ? release : null;
 }
 
@@ -53,7 +54,8 @@ export async function install(folder, release) {
   const files = [];
   for (const [path, sha] of Object.entries(release.files)) {
     if (!/^([\w-]+\/)*[\w-]+\.[\w.]+$/.test(path)) throw new Error('The update lists an unexpected file');
-    const r = await fetch(`${BASE}/claim-check/${path}?v=${release.version}`, { cache: 'no-store' });
+    // From the release's own tag: GitHub caches main for minutes, which can mix old and new files.
+    const r = await fetch(`${BASE}/v${release.version}/claim-check/${path}`, { cache: 'no-store' });
     const data = r.ok ? await r.arrayBuffer() : null;
     if (!data || hex(await crypto.subtle.digest('SHA-256', data)) !== sha) throw new Error('The update is incomplete. Try again in a few minutes');
     files.push([path, data]);
