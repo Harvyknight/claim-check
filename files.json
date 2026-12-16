@@ -1,7 +1,7 @@
 {
-  "version": "1.4.1",
+  "version": "1.4.2",
   "files": {
-    "README.txt": "1575adb9d89bdbe433d90a3c6645fb11084dcee8eb7679f9504e04848ad77b76",
+    "README.txt": "08ded5a4a801a35f07c6b4707512741503f1b48352b2e404210504eef3bf4163",
     "background.js": "6cb33658bb188c05274e1bc27d5fc600cb9fd61493a18529d0cb73f6ad4d62e8",
     "core.js": "a03b7878b3ec8384cb4e97dca64343d6d5a4125bb64eec8b90e911353dee62d6",
     "fonts/LICENSE.txt": "71609cbb5c78b5870d712eab73a31d76622635c6ed034ab5cee3b9ecbda8685f",
@@ -10,7 +10,7 @@
     "icons/16.png": "5630345620d3b33fffb6e2c27599fa408a7d0b06a6e1be8b691da6e28ea25b49",
     "icons/32.png": "148c9f3a8331d15061f2b1c6985d2981831f5c74a092e1d4292767e925a5661b",
     "icons/48.png": "616a252916f13f5985c9628d445e7c14e7aefd4422779699abf25da33936cd7c",
-    "manifest.json": "16a3efb10790b342085b983668eeb00ec7de55e486207a13243eaadf16af82c5",
+    "manifest.json": "5a41d5abac2f813efe86685591b40387594b023a86ae53bd27e8c0a45c357100",
     "pages.js": "507a4a6662b28fd45365b910a3c0919f590ba110f179c9474cf287dbf87d3fa6",
     "popup.css": "7990483a4c99c9f6acd5d109fdeab9438d443cd90bfbf7e2d9975b7dbde3a11e",
     "popup.html": "33862abcd27cdbf5f202311e3e9300efd95e1a7a252dcb28279a099345721cc7",
@@ -18,6 +18,6 @@
     "settings.js": "c91315dd6a3aece049d79368f5e6eb3f1d82b762aab63a62541ca0e9103de824",
     "updater.js": "9a90bf4b23bee53513bc8fdb001361ad00ebf386ddd446183979334015b2a0ee",
     "welcome.html": "f0978b39457f92d0e40dc981b7a78e860303f52bc96f37918457baa616095858",
-    "welcome.js": "7a318dad5e6f66fc0fb4901d8ebbfcb5dc6fd716a12ef3467ab6bf0d69684baa"
+    "welcome.js": "58de519806b58c0ffd3e3a248baab342c6e36e671010ad7c8b252f0291be7db3"
   }
 }

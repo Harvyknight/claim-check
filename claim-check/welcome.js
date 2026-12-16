@@ -29,7 +29,14 @@ if (REPO) {
   if (await folderReady()) say('Automatic updates are on.');
   else if (folder) $('folder').textContent = 'Allow updates again';
   if (location.hash) $('updates').scrollIntoView();
+  // Brave ships with folder access switched off behind a flag.
+  const blocked = !('showDirectoryPicker' in window);
+  if (blocked) {
+    $('folder').textContent = 'Open the browser setting';
+    say('Your browser (probably Brave) has folder access switched off. Open the setting, change "File System Access API" to Enabled, relaunch the browser, then come back to this page.');
+  }
   $('folder').onclick = async () => {
+    if (blocked) return chrome.tabs.create({ url: 'chrome://flags/#file-system-access-api' });
     try {
       if (!folder || await folderReady()) folder = await showDirectoryPicker({ id: 'claim-check', mode: 'readwrite' });
       if (await folder.requestPermission({ mode: 'readwrite' }) !== 'granted') return say('The browser needs permission to change that folder.');

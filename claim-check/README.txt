@@ -1,6 +1,6 @@
 CLAIM CHECK
 Finds games that are 100% off on Steam and Epic, and can claim them for you.
-Needs a computer with Chrome or Edge. It doesn't work on phones.
+Needs a computer with Chrome, Edge or Brave. It doesn't work on phones.
 
 INSTALL
 1. Right-click the zip and choose "Extract All". Put the claim-check folder somewhere
@@ -30,6 +30,7 @@ GOOD TO KNOW
 UPDATE
 Step 4 of the setup page turns on automatic updates from github.com/Harvyknight/claim-check.
 They can change the extension's code, so use them only if you trust the owner of that page.
+In Brave, first open brave://flags/#file-system-access-api, choose Enabled and relaunch.
 To update by hand instead: replace the files in the claim-check folder with the new ones. Claim Check loads them at
 its next check, or press "Check now". Your settings are kept.
 

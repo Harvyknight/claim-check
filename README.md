@@ -1,6 +1,6 @@
 # Claim Check
 
-A Chrome and Edge extension that finds games that are 100% off on Steam and Epic, and can claim them for you. It works on computers, not phones.
+A Chrome, Edge and Brave extension that finds games that are 100% off on Steam and Epic, and can claim them for you. It works on computers, not phones.
 
 **[Download claim-check.zip](https://github.com/Harvyknight/claim-check/raw/main/claim-check.zip)**
 
@@ -10,6 +10,8 @@ A Chrome and Edge extension that finds games that are 100% off on Steam and Epic
 2. Open `chrome://extensions` (in Edge, `edge://extensions`). Turn on **Developer mode** and leave it on.
 3. Click **Load unpacked** and choose the `claim-check` folder, the one with `manifest.json` in it.
 4. Follow the setup page that opens. Step 4 turns on automatic updates.
+
+**Using Brave?** Before step 4, open `brave://flags/#file-system-access-api`, choose **Enabled** and relaunch. Brave has folder access off by default, and updates need it.
 
 ## Before you turn on auto-claim
 
