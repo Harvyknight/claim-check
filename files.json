@@ -1,5 +1,5 @@
 {
-  "version": "1.4.0",
+  "version": "1.4.1",
   "files": {
     "README.txt": "1575adb9d89bdbe433d90a3c6645fb11084dcee8eb7679f9504e04848ad77b76",
     "background.js": "6cb33658bb188c05274e1bc27d5fc600cb9fd61493a18529d0cb73f6ad4d62e8",
@@ -10,11 +10,11 @@
     "icons/16.png": "5630345620d3b33fffb6e2c27599fa408a7d0b06a6e1be8b691da6e28ea25b49",
     "icons/32.png": "148c9f3a8331d15061f2b1c6985d2981831f5c74a092e1d4292767e925a5661b",
     "icons/48.png": "616a252916f13f5985c9628d445e7c14e7aefd4422779699abf25da33936cd7c",
-    "manifest.json": "05bd870983811a48827acb53411cd7a9595993cdf488fc955510c4679eaace70",
+    "manifest.json": "16a3efb10790b342085b983668eeb00ec7de55e486207a13243eaadf16af82c5",
     "pages.js": "507a4a6662b28fd45365b910a3c0919f590ba110f179c9474cf287dbf87d3fa6",
     "popup.css": "7990483a4c99c9f6acd5d109fdeab9438d443cd90bfbf7e2d9975b7dbde3a11e",
     "popup.html": "33862abcd27cdbf5f202311e3e9300efd95e1a7a252dcb28279a099345721cc7",
-    "popup.js": "df9061702c4c333a5b7ef0e6bac5fc4848fb840ed329dbcf6f76cc02ff03b2de",
+    "popup.js": "b275fe1a49b1f9d839ab57afd11f8cb95e1736dd2ceb5bdca13498db83dee1ea",
     "settings.js": "c91315dd6a3aece049d79368f5e6eb3f1d82b762aab63a62541ca0e9103de824",
     "updater.js": "9a90bf4b23bee53513bc8fdb001361ad00ebf386ddd446183979334015b2a0ee",
     "welcome.html": "f0978b39457f92d0e40dc981b7a78e860303f52bc96f37918457baa616095858",

@@ -1,4 +1,5 @@
 import { send, defaults, mountSettings } from './settings.js';
+import { REPO, folderReady } from './updater.js';
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
 const when = (t) => new Date(t).toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
@@ -52,8 +53,9 @@ async function render() {
   const past = all.filter((i) => i.live === false && i.status === 'claimed').sort((a, b) => b.at - a.at);
   const out = live.map((i) => offer(i, settings));
   $('version').textContent = `Version ${chrome.runtime.getManifest().version}`;
-  $('update').hidden = !meta.update;
-  if (meta.update) $('update').textContent = `Update to ${meta.update}`;
+  const updatesOn = !REPO || await folderReady().catch(() => null);
+  $('update').hidden = !meta.update && !!updatesOn;
+  $('update').textContent = meta.update ? `Update to ${meta.update}` : 'Turn on auto-update';
   if (!live.length && meta.checkedAt) out.push(el('p', 'empty', 'Nothing is 100% off right now. You will get an alert when something is.'));
   if (past.length) {
     const ul = el('ul', 'past');
