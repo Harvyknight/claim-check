@@ -54,6 +54,7 @@ async function render() {
   const out = live.map((i) => offer(i, settings));
   $('version').textContent = `Version ${chrome.runtime.getManifest().version}`;
   const updatesOn = !REPO || await folderReady().catch(() => null);
+  if (REPO && updatesOn) $('version').textContent += ', auto-update on';
   $('update').hidden = !meta.update && !!updatesOn;
   $('update').textContent = meta.update ? `Update to ${meta.update}` : 'Turn on auto-update';
   if (!live.length && meta.checkedAt) out.push(el('p', 'empty', 'Nothing is 100% off right now. You will get an alert when something is.'));

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Claim Check</title>
+<link rel="stylesheet" href="popup.css">
+<header>
+  <div>
+    <h1>Claim Check</h1>
+    <p id="when" aria-live="polite"></p>
+  </div>
+  <button id="check">Check now</button>
+</header>
+<p id="errors" role="alert" hidden></p>
+<main id="list"></main>
+<details id="settings">
+  <summary>Settings</summary>
+  <p class="hint">With auto-claim off, you get an alert and press the store's own button.</p>
+  <div id="form"></div>
+</details>
+<footer><span id="version"></span><button id="update" hidden></button></footer>
+<script type="module" src="popup.js"></script>
+</html>
