@@ -1,5 +1,5 @@
 // Updates from a public GitHub repo. The repo holds files.json ({ version, files: { path: sha256 } })
-// next to a claim-check folder with the files. Empty REPO = updates off and hidden.
+// and a releases/<version> folder with the files. Empty REPO = updates off and hidden.
 export const REPO = 'Harvyknight/claim-check';
 const BASE = `https://raw.githubusercontent.com/${REPO}`;
 const running = () => chrome.runtime.getManifest().version;
@@ -54,8 +54,8 @@ export async function install(folder, release) {
   const files = [];
   for (const [path, sha] of Object.entries(release.files)) {
     if (!/^([\w-]+\/)*[\w-]+\.[\w.]+$/.test(path)) throw new Error('The update lists an unexpected file');
-    // From the release's own tag: GitHub caches main for minutes, which can mix old and new files.
-    const r = await fetch(`${BASE}/v${release.version}/claim-check/${path}`, { cache: 'no-store' });
+    // Each release has its own folder: GitHub caches addresses for minutes, so reusing one can mix old and new files.
+    const r = await fetch(`${BASE}/main/releases/${release.version}/${path}`, { cache: 'no-store' });
     const data = r.ok ? await r.arrayBuffer() : null;
     if (!data || hex(await crypto.subtle.digest('SHA-256', data)) !== sha) throw new Error('The update is incomplete. Try again in a few minutes');
     files.push([path, data]);

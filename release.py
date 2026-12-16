@@ -1,7 +1,7 @@
 """Prepare a release: python release.py 1.4.1
 Sets the version, rebuilds files.json (what installed copies check) and claim-check.zip (what new people download).
-Then run the commands it prints. The tag must go up first, because installed copies download from it."""
-import hashlib, json, pathlib, re, sys, zipfile
+Then commit and push everything together."""
+import hashlib, json, pathlib, re, shutil, sys, zipfile
 
 root = pathlib.Path(__file__).parent
 app = root / "claim-check"
@@ -20,5 +20,12 @@ sums = {p.relative_to(app).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest(
 with zipfile.ZipFile(root / "claim-check.zip", "w", zipfile.ZIP_DEFLATED) as z:
     for p in files:
         z.write(p, p.relative_to(root).as_posix())
-print(f"Release {version} ready: {len(files)} files. Now run:")
-print(f'  git add -A && git commit -m "{version}" && git tag v{version} && git push origin v{version} && git push origin main')
+# Installed copies download from releases/<version>. Never change a published one. Keep the newest three.
+releases = root / "releases"
+target = releases / version
+if target.exists():
+    sys.exit(f"Release {version} already exists. Use a higher version number.")
+shutil.copytree(app, target)
+for old in sorted(releases.iterdir(), key=lambda p: [int(n) for n in p.name.split(".")])[:-3]:
+    shutil.rmtree(old)
+print(f"Release {version} ready: {len(files)} files. Commit and push everything together.")

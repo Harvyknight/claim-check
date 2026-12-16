@@ -32,4 +32,4 @@ Not made or approved by Valve or Epic.
 
 ## Releasing a new version
 
-Change the files in `claim-check`, run `python release.py 1.5.0` with the new version number, then run the commands it prints.
+Change the files in `claim-check`, run `python release.py 1.5.0` with the new version number, then commit and push everything together.
