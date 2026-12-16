@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Set up Claim Check</title>
+<link rel="icon" href="icons/32.png">
+<link rel="stylesheet" href="popup.css">
+<body class="welcome">
+<h1>Set up Claim Check</h1>
+<p>It finds games that are 100% off on Steam and Epic. You choose whether it claims them or just tells you.</p>
+
+<h2>1. Sign in to both stores</h2>
+<p>Use this browser. Claim Check uses the sign-in you already have and never sees your password.</p>
+<p class="links">
+  <a href="https://store.steampowered.com/login/" target="_blank">Sign in to Steam</a>
+  <a href="https://store.epicgames.com/en-US/" target="_blank">Open Epic Games Store</a>
+</p>
+
+<h2>2. Choose what it does</h2>
+<p>With auto-claim off, you get an alert and press the store's own button. Changes save right away.</p>
+<div id="form"></div>
+
+<h2>3. Keep it in view</h2>
+<p>Click the puzzle-piece icon in the toolbar and pin Claim Check. A red number on its icon means something is waiting for you.</p>
+<button id="check" class="main">Check for free games</button>
+<p id="result" role="status"></p>
+
+<section id="updates" hidden>
+  <h2>4. Get updates automatically</h2>
+  <p>Choose the claim-check folder you installed from, and pick "Allow on every visit" if the browser asks. New versions then install themselves from <a id="repo" target="_blank"></a>.</p>
+  <button id="folder">Choose the folder</button>
+  <p id="updateResult" role="status"></p>
+</section>
+<script type="module" src="welcome.js"></script>
+</html>
